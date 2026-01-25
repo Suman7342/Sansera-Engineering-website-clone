@@ -232,10 +232,18 @@ html, body {
    RESPONSIVE STYLES - MOBILE
 ==================================== */
 @media (max-width: 768px) {
-    .sliders {
-        height: 300px;
+   @media (max-width: 768px) {
+    .slidees {
+        min-height: 300px;
     }
-    
+
+    .slidees img,
+    .slidees video {
+        height: auto;
+        min-height: 300px;
+    }
+}
+
     .overlay {
         top: 5%;
         left: 5%;
