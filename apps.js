@@ -1,33 +1,41 @@
-
-let currentIndex = 0;
-const slides = document.getElementById("slidess");
-const totalSlides = document.querySelectorAll(".slidees").length;
-const dotsContainer = document.getElementById("dots");
-
-// create dots
-for (let i = 0; i < totalSlides; i++) {
-  const dot = document.createElement("span");
-  dot.classList.add("dot");
-  if (i === 0) dot.classList.add("active");
-  dot.addEventListener("click", () => showSlide(i));
-  dotsContainer.appendChild(dot);
-}
+let currentSlide = 0;
+let direction = 1; // 1 for forward, -1 for backward
+const slides = document.querySelectorAll('.slidees');
+const dots = document.querySelectorAll('.dot');
+const slidesContainer = document.querySelector('.slidess');
 
 function showSlide(index) {
-  if (index >= totalSlides) index = 0;
-  if (index < 0) index = totalSlides - 1;
-  currentIndex = index;
-  slides.style.transform = `translateX(-${index * 100}%)`;
-
-  document.querySelectorAll(".dot").forEach((dot, i) => {
-    dot.classList.toggle("active", i === index);
-  });
+    // Keep currentSlide within bounds
+    if (currentSlide < 0) currentSlide = 0;
+    if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+    
+    slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+    
+    dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+    });
 }
 
-// auto-slides
+dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+        currentSlide = index;
+        showSlide(currentSlide);
+    });
+});
+
+// Auto-advance slides with back-and-forth motion
 setInterval(() => {
-  showSlide(currentIndex + 1);
-}, 5000);
+    currentSlide += direction;
+    
+    // Reverse direction at the ends
+    if (currentSlide >= slides.length - 1) {
+        direction = -1; // Start going backward
+    } else if (currentSlide <= 0) {
+        direction = 1; // Start going forward
+    }
+    
+    showSlide(currentSlide);
+}, 3000); // 3 seconds per slide
 
-
-
+// Initialize first slide
+showSlide(currentSlide);
